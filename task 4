@@ -1,0 +1,16 @@
+# Trace Insertion Sort
+
+arr = [9, 5, 1, 4, 3]                # Creating the list
+
+for i in range(1, len(arr)):         # Loop through elements
+
+    key = arr[i]                     # Store current element
+    j = i - 1                        # Previous index
+
+    while j >= 0 and key < arr[j]:   # Compare elements
+        arr[j + 1] = arr[j]          # Shift larger element
+        j -= 1                       # Move backward
+
+    arr[j + 1] = key                 # Insert key in correct position
+
+    print("Pass", i, ":", arr)       # Display list after each pass

@@ -1,0 +1,45 @@
+# Merge Sort Program
+
+def merge_sort(arr):
+
+    if len(arr) > 1:                 # Check list size
+
+        mid = len(arr) // 2          # Find middle position
+
+        left = arr[:mid]             # Left half
+        right = arr[mid:]            # Right half
+
+        merge_sort(left)             # Sort left half
+        merge_sort(right)            # Sort right half
+
+        i = j = k = 0                # Initialize indexes
+
+        while i < len(left) and j < len(right):
+
+            if left[i] < right[j]:   # Compare elements
+                arr[k] = left[i]     # Insert smaller element
+                i += 1
+
+            else:
+                arr[k] = right[j]    # Insert smaller element
+                j += 1
+
+            k += 1
+
+        while i < len(left):         # Copy remaining left elements
+            arr[k] = left[i]
+            i += 1
+            k += 1
+
+        while j < len(right):        # Copy remaining right elements
+            arr[k] = right[j]
+            j += 1
+            k += 1
+
+arr = [38, 27, 43, 3, 9, 82, 10]    # Creating the list
+
+print("Original List:", arr)         # Display original list
+
+merge_sort(arr)                      # Call merge sort function
+
+print("Sorted List:", arr)           # Display sorted list

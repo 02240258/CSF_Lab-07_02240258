@@ -1,0 +1,22 @@
+# Quick Sort Program
+
+def quick_sort(arr):
+
+    if len(arr) <= 1:                # Base condition
+        return arr
+
+    pivot = arr[0]                   # Select pivot element
+
+    left = [x for x in arr[1:] if x <= pivot]   # Smaller elements
+    right = [x for x in arr[1:] if x > pivot]   # Larger elements
+
+    return quick_sort(left) + [pivot] + quick_sort(right)
+    # Recursively sort and combine lists
+
+arr = [10, 7, 8, 9, 1, 5]            # Creating the list
+
+print("Original List:", arr)         # Display original list
+
+sorted_arr = quick_sort(arr)         # Call quick sort function
+
+print("Sorted List:", sorted_arr)    # Display sorted list
